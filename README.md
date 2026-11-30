@@ -45,36 +45,31 @@ npm run build
 npm run preview
 ```
 
-## Contact Form Setup (React Email + Resend)
+## Contact Form Setup (Hostinger Mail)
 
-The contact form sends formatted emails to your Gmail using a [React Email](https://react.email/) template and [Resend](https://resend.com) on a Vercel serverless API route.
+The contact form sends messages through the Hostinger Mail API on a Vercel serverless route. The message is sent from your Hostinger mailbox.
 
-1. Create a free account at [Resend](https://resend.com)
-2. Create an API key in the Resend dashboard
-3. Copy `.env.example` to `.env.local` (for Vercel) or `.env`
+1. In hPanel, open **Emails**, select the domain, then **Agentic Mail → API access**, and create a token.
+2. Copy the mailbox resource ID for the address that should send the mail. The token setup lists the mailboxes it can use.
+3. Copy `.env.example` to `.env.local`.
 4. Add these variables:
 
 ```
-RESEND_API_KEY=re_your_api_key_here
-CONTACT_TO_EMAIL=rolandomend23@gmail.com
-RESEND_FROM_EMAIL=onboarding@resend.dev
+HOSTINGER_MAIL_API_TOKEN=your_mail_api_token
+HOSTINGER_MAILBOX_RESOURCE_ID=your_mailbox_resource_id
+CONTACT_TO_EMAIL=you@yourdomain.com
 ```
 
-5. Deploy the project to [Vercel](https://vercel.com) (required for `/api/contact`)
-6. Add the same environment variables in your Vercel project settings
-
-**Testing:** Resend lets you send to your own Gmail using `onboarding@resend.dev` as the sender. For production, verify a custom domain in Resend and update `RESEND_FROM_EMAIL`.
+5. Add the same variables in the Vercel project settings, then redeploy.
+6. `CONTACT_TO_EMAIL` is the inbox that receives the form message. Use the same Hostinger address if you want it delivered to that mailbox.
 
 **Local API testing:** Install Vercel CLI and run `vercel dev` instead of `npm run dev` so `/api/contact` works locally.
-
-Email template: `emails/contact-notification.jsx`
 
 ## Project Structure
 
 ```
 src/
 ├── api/               # Vercel serverless contact endpoint
-├── emails/            # React Email templates
 ├── components/
 │   ├── contact/       # Contact form
 │   ├── experience/    # Timeline components
