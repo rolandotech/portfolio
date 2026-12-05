@@ -1,7 +1,7 @@
 import { yearsOfExperience } from "./career.js";
 import { projects } from "./projects.js";
 
-const personalProjectTitles = new Set(["Jay Index"]);
+const personalProjectTitles = new Set(["Jay Index", "Rolando & Danica"]);
 
 const completedProjects = projects.length;
 const happyClients = projects.filter(

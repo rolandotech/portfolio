@@ -2,6 +2,18 @@ import { placeholderImage } from "./placeholder.js";
 
 export const projects = [
   {
+    id: 9,
+    title: "Rolando & Danica",
+    description:
+      "Wedding website with a countdown, original song, love story, entourage, dress code, venue details, and RSVP. Built with React and Three.js and deployed on Vercel.",
+    image: placeholderImage,
+    category: "Web",
+    technologies: ["React", "Vite", "Three.js", "Vercel"],
+    live: "https://rolandoanddanica.website",
+    embed: true,
+    featured: true,
+  },
+  {
     id: 1,
     title: "TeleSynergy Corp",
     description:
