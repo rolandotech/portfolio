@@ -14,18 +14,6 @@ export const projects = [
     featured: true,
   },
   {
-    id: 1,
-    title: "TeleSynergy Corp",
-    description:
-      "Corporate website for Telesynergy Corp, built with modern React and Next.js practices. Responsive layout, optimized performance, and production-ready deployment.",
-    image: placeholderImage,
-    category: "Web",
-    technologies: ["React", "Next.js", "Vercel", "Tailwind CSS", "Responsive UI"],
-    live: "https://www.telesynergycorp.com",
-    embed: false,
-    featured: true,
-  },
-  {
     id: 2,
     title: "Septic Helper 2000",
     description:
