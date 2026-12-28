@@ -16,6 +16,21 @@ export const experiences = [
     technologies: ["Next.js", "React", "Vercel", "DigitalOcean", "Git", "PM2"],
   },
   {
+    id: 7,
+    company: "Growth Shop",
+    position: "Full Stack Developer",
+    period: "Jun 2026 — Nov 2026",
+    location: "Remote",
+    description:
+      "Turned web designs into Shopify pages with Cursor and Claude AI, then updated and fixed those pages for Growth Shop client brands.",
+    achievements: [
+      "Built Shopify pages from web designs using Cursor and Claude AI",
+      "Updated Shopify pages to match the latest designs and content",
+      "Fixed issues on AI-built Shopify pages before and after launch",
+    ],
+    technologies: ["Shopify", "Liquid", "Cursor", "Claude AI", "HTML", "CSS"],
+  },
+  {
     id: 2,
     company: "EarthTrack.io",
     position: "Full Stack Engineer",
@@ -121,5 +136,11 @@ export const timeline = [
     year: "2025",
     title: "Present",
     description: "Full Stack Developer at Telesynergy Corp building Next.js applications",
+  },
+  {
+    year: "2026",
+    title: "Growth Shop",
+    description:
+      "Built Shopify pages from web designs with AI, then updated and fixed them at Growth Shop",
   },
 ];
