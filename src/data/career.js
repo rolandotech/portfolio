@@ -25,66 +25,28 @@ function parseMonthYear(value) {
   return new Date(Number(match[2]), month, 1);
 }
 
-function parsePeriod(period, asOf) {
-  const [startLabel, endLabel = ""] = period.split(/\s+[—–-]\s+/);
-  const start = parseMonthYear(startLabel);
-  if (!start) return null;
-
-  if (/present/i.test(endLabel)) {
-    return { start, end: asOf };
-  }
-
-  const endMonth = parseMonthYear(endLabel);
-  if (!endMonth) return null;
-
-  return {
-    start,
-    end: new Date(endMonth.getFullYear(), endMonth.getMonth() + 1, 1),
-  };
-}
-
-function monthsBetween(start, end) {
-  let months =
-    (end.getFullYear() - start.getFullYear()) * 12 +
-    (end.getMonth() - start.getMonth());
-
-  if (end.getDate() < start.getDate()) months -= 1;
-
-  return Math.max(months, 0);
-}
-
-function mergeRanges(ranges) {
-  const sorted = [...ranges].sort((a, b) => a.start - b.start);
-  const merged = [];
-
-  for (const range of sorted) {
-    const last = merged[merged.length - 1];
-    if (!last || range.start > last.end) {
-      merged.push({ start: range.start, end: range.end });
-      continue;
-    }
-
-    if (range.end > last.end) last.end = range.end;
-  }
-
-  return merged;
+function parsePeriodStart(period) {
+  const [startLabel] = period.split(/\s+[—–-]\s+/);
+  return parseMonthYear(startLabel);
 }
 
 export function getYearsOfExperience(asOf = new Date()) {
-  const ranges = experiences
-    .map((item) => parsePeriod(item.period, asOf))
-    .filter(Boolean);
+  const starts = experiences.map((item) => parsePeriodStart(item.period)).filter(Boolean);
 
-  if (!ranges.length) return 1;
+  if (!starts.length) return 1;
 
-  const months = mergeRanges(ranges).reduce(
-    (total, range) => total + monthsBetween(range.start, range.end),
-    0,
-  );
+  const earliest = new Date(Math.min(...starts.map((date) => date.getTime())));
+  let years = asOf.getFullYear() - earliest.getFullYear();
 
-  return Math.max(Math.floor(months / 12), 1);
+  if (
+    asOf.getMonth() < earliest.getMonth() ||
+    (asOf.getMonth() === earliest.getMonth() && asOf.getDate() < earliest.getDate())
+  ) {
+    years -= 1;
+  }
+
+  return Math.max(years, 1);
 }
 
-// Completed years of development work. Gaps are excluded, and jobs that
-// overlap are counted once.
+// Continuous time from the first role, June 2017, through today. Gaps are included.
 export const yearsOfExperience = getYearsOfExperience();
